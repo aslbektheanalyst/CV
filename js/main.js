@@ -76,6 +76,45 @@
     });
   });
 
+  // Project image sliders
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const slides = Array.from(slider.querySelectorAll(".slider-image"));
+    const dots = Array.from(slider.querySelectorAll("[data-slider-dot]"));
+    const trigger = slider.querySelector("[data-lightbox]");
+    const prevBtn = slider.querySelector("[data-slider-prev]");
+    const nextBtn = slider.querySelector("[data-slider-next]");
+    if (slides.length < 2) return;
+
+    let current = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((img, i) => {
+        const active = i === current;
+        img.hidden = !active;
+        img.classList.toggle("is-active", active);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === current);
+      });
+      if (trigger) {
+        const activeImg = slides[current];
+        trigger.dataset.lightbox = activeImg.getAttribute("src") || "";
+        trigger.dataset.caption = activeImg.dataset.caption || "";
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => showSlide(current - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => showSlide(current + 1));
+    }
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => showSlide(i));
+    });
+  });
+
   // Chart lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
@@ -118,31 +157,6 @@
       closeLightbox();
     }
   });
-
-  // Client-side validation for Netlify Contact Form
-  const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
-
-  if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (event) => {
-      formStatus.textContent = "";
-      formStatus.classList.remove("is-error");
-
-      const name = contactForm.elements.name.value.trim();
-      const email = contactForm.elements.email.value.trim();
-      const subject = contactForm.elements.subject.value.trim();
-      const message = contactForm.elements.message.value.trim();
-
-      if (!name || !email || !subject || !message) {
-        event.preventDefault();
-        formStatus.textContent = "Please fill in all fields before sending.";
-        formStatus.classList.add("is-error");
-        return;
-      }
-
-      formStatus.textContent = "Submitting message...";
-    });
-  }
 
   // Footer year
   const yearEl = document.getElementById("current-year");
