@@ -59,23 +59,6 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // Project filter
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-  const projectCards = Array.from(document.querySelectorAll(".project-card"));
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-      filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-
-      projectCards.forEach((card) => {
-        const tags = (card.dataset.tags || "").split(/\s+/);
-        const show = filter === "all" || tags.includes(filter);
-        card.hidden = !show;
-      });
-    });
-  });
-
   // Project image sliders
   document.querySelectorAll("[data-slider]").forEach((slider) => {
     const slides = Array.from(slider.querySelectorAll(".slider-image"));
