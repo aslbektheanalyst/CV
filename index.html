@@ -294,10 +294,33 @@
 
           <!-- Project 2 -->
           <article class="card project-card" data-tags="powerbi excel python sql">
-            <button class="project-media" type="button" data-lightbox="assets/images/bi_preview-sales.png" data-caption="Sales Performance Analysis — Power BI dashboard preview">
-              <img src="assets/images/bi_preview-sales.png" alt="Power BI dashboard preview for Sales Performance Analysis" loading="lazy">
-              <span class="zoom-badge">Zoom chart</span>
-            </button>
+            <div class="project-media-slider" data-slider>
+              <button
+                class="project-media"
+                type="button"
+                data-lightbox="assets/images/bi_preview_2.png"
+                data-caption="Sales Performance Analysis — Power BI dashboard preview (1/2)"
+                aria-label="Enlarge Sales Performance Power BI preview"
+              >
+                <img class="slider-image is-active" src="assets/images/bi_preview_2.png" data-caption="Sales Performance Analysis — Power BI dashboard preview (1/2)" alt="Power BI dashboard preview 1 for Sales Performance Analysis" loading="lazy">
+                <img class="slider-image" src="assets/images/bi_preview-sales.png" data-caption="Sales Performance Analysis — Power BI dashboard preview (2/2)" alt="Power BI dashboard preview 2 for Sales Performance Analysis" loading="lazy" hidden>
+                <span class="zoom-badge">Zoom chart</span>
+              </button>
+              <button class="slider-btn slider-prev" type="button" data-slider-prev aria-label="Previous chart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="slider-btn slider-next" type="button" data-slider-next aria-label="Next chart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <div class="slider-dots" aria-label="Chart slides">
+                <button class="slider-dot is-active" type="button" data-slider-dot="0" aria-label="Show chart 1"></button>
+                <button class="slider-dot" type="button" data-slider-dot="1" aria-label="Show chart 2"></button>
+              </div>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-date">Sep 2026 → Oct 2026</span>
